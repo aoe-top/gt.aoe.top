@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: gloss
+      POSTGRES_DB: glosstrainer
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55437}:5432"
+    volumes:
+      - catalog:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gloss -d glosstrainer"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  site:
+    image: ${SITE_IMAGE:-gtaoetop-site}
+    build: .
+    ports:
+      - "${SITE_PORT:-8080}:8080"
+    environment:
+      LISTEN_ADDR: ":8080"
+      PGHOST: db
+      PGDATABASE: glosstrainer
+      PGUSER: gloss
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      GITHUB_WEBHOOK_SECRET: ${GITHUB_WEBHOOK_SECRET:-}
+      MCP_TOKEN: ${MCP_TOKEN:-}
+      SITE_URL: ${SITE_URL:-https://gt.aoe.top}
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  catalog:

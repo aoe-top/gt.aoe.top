@@ -1,0 +1,9 @@
+.git
+.env
+**/.env*
+.github
+.stitch
+web/node_modules
+web/dist
+output
+.playwright-cli

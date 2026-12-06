@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="currentColor">
+  <title>GlossTrainer</title>
+  <style>
+    :root { color: #000; }
+    @media (prefers-color-scheme: dark) {
+      :root { color: #fff; }
+    }
+  </style>
+  <path d="M60 32 A28 28 0 1 1 51 11.433 V21 H48.101 A19.5 19.5 0 1 0 50.2 39 H40 V32 Z"/>
+  <path d="M20 21 H44 V28 H35.5 V47.5 H28.5 V28 H20 Z"/>
+</svg>

@@ -1,0 +1,180 @@
+[
+  {
+    "slug": "black-myth-wukong",
+    "title": "黑神话：悟空",
+    "englishTitle": "Black Myth: Wukong",
+    "category": "动作 RPG",
+    "summary": "Windows x64 游戏内修改器，含战斗、资源、物品、传送与实验性七十二变工具。",
+    "description": "GlossTrainer 黑神话：悟空模块当前版为 v1.1.0，针对 Windows x64 Steam 构建；项目文档记录的适配构建为 21393610。当前版包含 64 项分类修改功能、物品与传送工具、实验性七十二变、亮暗主题及中英文界面。七十二变和部分游戏内效果仍有未验证或不完整范围，详见模块验证记录。",
+    "platform": "Windows x64",
+    "cover": "/media/seed/black-myth-wukong-cover.jpg",
+    "gallery": [
+      "/media/seed/black-myth-wukong-1.jpg",
+      "/media/seed/black-myth-wukong-2.jpg",
+      "/media/seed/black-myth-wukong-3.jpg"
+    ],
+    "features": [
+      "64 项可搜索、分类的战斗、生存、属性、资源和移动修改功能。",
+      "物品工具收录 1,160 条目录记录，并提供数量管理。",
+      "传送工具覆盖 32 个场景和 284 个地标。",
+      "七十二变（实验性）支持搜索角色、配置技能快捷键和角色视距；角色实测范围不一。",
+      "支持亮色/暗色主题、简体中文/English、自定义快捷键及修改项记忆。"
+    ],
+    "instructions": [
+      "下载 Windows x64 ZIP，并用同名 SHA256SUMS 文件核对。",
+      "正常退出游戏后，将包内 version.dll、version.ini 与 scripts 文件夹复制到 b1/Binaries/Win64，与 b1-Win64-Shipping.exe 同级。",
+      "启动游戏后默认按 Insert 打开菜单；不要覆盖归属其他插件的同名代理 DLL。",
+      "操作可能影响存档，修改前请备份；更新或卸载前正常退出游戏。"
+    ],
+    "releases": [
+      {
+        "version": "v1.1.0",
+        "publishedAt": "2026-10-28T08:30:14Z",
+        "sizeBytes": 6892640,
+        "notes": "优化七十二变的基础操作与快捷键设置，新增可变身角色及翻译，并加入已启用修改项在下次启动时恢复。七十二变仍属实验性功能，实测边界以验证记录为准。",
+        "githubId": 426416502,
+        "url": "https://github.com/GlossMod/GlossTrainer/releases/download/BlackMythWukong/v1.1.0/GlossTrainer-BlackMythWukong-v1.1.0-win64.zip"
+      },
+      {
+        "version": "v1.0.0",
+        "publishedAt": "2026-10-26T19:48:00Z",
+        "sizeBytes": 6841519,
+        "notes": "新增关于页和完整英文发行说明；保留 64 项分类修改、物品与传送工具、实验性七十二变、亮暗主题、中英界面及自定义快捷键。",
+        "githubId": 424689794,
+        "url": "https://github.com/GlossMod/GlossTrainer/releases/download/BlackMythWukong/v1.0.0/GlossTrainer-BlackMythWukong-v1.0.0-win64.zip"
+      },
+      {
+        "version": "v0.3.5",
+        "publishedAt": "2026-10-26T14:15:31Z",
+        "sizeBytes": 6821909,
+        "notes": "七十二变支持搜索角色、查看和配置技能及逐角色视距；修正临时角色、武器、特殊形态初始化和过场后的角色恢复。七十二变仍为实验性，部分角色移动、武器或技能不完整。",
+        "githubId": 424337436,
+        "url": "https://github.com/GlossMod/GlossTrainer/releases/download/BlackMythWukong/v0.3.5/GlossTrainer-BlackMythWukong-v0.3.5-win64.zip"
+      },
+      {
+        "version": "v0.3.4",
+        "publishedAt": "2026-10-24T18:02:11Z",
+        "sizeBytes": 678450,
+        "notes": "历史版本发行记录仅提供 Full Changelog 链接，没有逐项发行说明。",
+        "githubId": 422894883,
+        "url": "https://github.com/GlossMod/GlossTrainer/releases/download/v0.3.4/GlossTrainer-BlackMythWukong-v0.3.4-win64.zip"
+      }
+    ]
+  },
+  {
+    "slug": "phantom-blade-zero",
+    "title": "影之刃零",
+    "englishTitle": "Phantom Blade Zero",
+    "category": "动作 RPG",
+    "summary": "面向 Windows x64 指定游戏构建的动作角色扮演游戏内置修改器。",
+    "description": "GlossTrainer 影之刃零模块当前发布版为 v1.2.0，适配 Windows x64 主程序 CL-302256_JKS-17280（SHA-256：4415933ce33476f14c837abb61a1b60af8b78cd81783896501913a7aac69e423）；其他构建会禁用原生调用。提供战斗、生存、物品、传送、自动收集、战利品高亮和相机调节等功能。部分新功能的实机画面、清理及密集场景性能仍待进一步验收。",
+    "platform": "Windows x64",
+    "cover": "/media/seed/phantom-blade-zero-cover.jpg",
+    "gallery": [
+      "/media/seed/phantom-blade-zero-1.jpg",
+      "/media/seed/phantom-blade-zero-2.jpg",
+      "/media/seed/phantom-blade-zero-3.jpg"
+    ],
+    "features": [
+      "免费传送与独立的移除传送限制选项；目标仍须为已激活铃铛。",
+      "自动收集受支持的掉落物、纸条和宝箱，并可显示附近战利品原生提示。",
+      "可调相机视野、距离和垂直偏移；可应用未装备饰品效果。",
+      "包含生命、杀气、战斗倍率、物品数量及游戏进度等已适配功能。",
+      "支持亮暗主题、中英文界面、自定义快捷键和设置记忆；部分旧版游戏操作已不再适用。"
+    ],
+    "instructions": [
+      "先确认游戏主程序为 CL-302256_JKS-17280；其他构建会禁用原生调用。",
+      "下载 Windows x64 ZIP，并用同名 SHA256SUMS 文件核对。",
+      "退出游戏后，将包内 version.dll、version.ini 与 scripts 文件夹复制到 platform/steam，与 PBZ.exe 同级。",
+      "启动游戏后默认按 Insert 打开菜单；升级时移出旧 scripts/PBZ.asi，避免重复加载。"
+    ],
+    "releases": [
+      {
+        "version": "v1.2.0",
+        "publishedAt": "2026-11-04T21:59:31Z",
+        "sizeBytes": 6990454,
+        "notes": "适配 CL-302256_JKS-17280；新增免费传送、移除传送限制、自动收集、战利品高亮、相机调节和全部饰品生效，并更新生命/无敌接口、物品目录及性能处理。部分新功能仍待实机验收。",
+        "githubId": 434502876,
+        "url": "https://github.com/GlossMod/GlossTrainer/releases/download/PhantomBladeZero/v1.2.0/GlossTrainer-PhantomBladeZero-v1.2.0-win64.zip"
+      },
+      {
+        "version": "v1.1.1",
+        "publishedAt": "2026-10-31T16:56:33Z",
+        "sizeBytes": 6891119,
+        "notes": "修复检查更新失败时可能导致的崩溃，并优化性能。",
+        "githubId": 430064237,
+        "url": "https://github.com/GlossMod/GlossTrainer/releases/download/PhantomBladeZero/v1.1.1/GlossTrainer-PhantomBladeZero-v1.1.1-win64.zip"
+      },
+      {
+        "version": "v1.1.0",
+        "publishedAt": "2026-10-30T11:46:00Z",
+        "sizeBytes": 6857624,
+        "notes": "扩展战斗、生存、资源、移动、飞行与进度功能，增加参数保存恢复和快捷键冲突检查，并加速物品列表加载、移除意识尘埃单次 999 的工具限制。适配 CL-301524_JKS-17219。",
+        "githubId": 428968426,
+        "url": "https://github.com/GlossMod/GlossTrainer/releases/download/PhantomBladeZero/v1.1.0/GlossTrainer-PhantomBladeZero-v1.1.0-win64.zip"
+      },
+      {
+        "version": "v1.0.2",
+        "publishedAt": "2026-10-29T17:22:11Z",
+        "sizeBytes": 6745431,
+        "notes": "优化性能，以降低对 FPS 的影响；适配 CL-301524_JKS-17219。",
+        "githubId": 428177535,
+        "url": "https://github.com/GlossMod/GlossTrainer/releases/download/PhantomBladeZero/v1.0.2/GlossTrainer-PhantomBladeZero-v1.0.2-win64.zip"
+      },
+      {
+        "version": "v1.0.1",
+        "publishedAt": "2026-10-29T14:25:46Z",
+        "sizeBytes": 6734265,
+        "notes": "修复获取物品导致的卡顿，并加入可自定义界面开关按键；适配 CL-301524_JKS-17219。",
+        "githubId": 427967450,
+        "url": "https://github.com/GlossMod/GlossTrainer/releases/download/PhantomBladeZero/v1.0.1/GlossTrainer-PhantomBladeZero-v1.0.1-win64.zip"
+      },
+      {
+        "version": "v1.0.0",
+        "publishedAt": "2026-10-29T10:44:56Z",
+        "sizeBytes": 6722950,
+        "notes": "首个正式版本，含已适配的生命、杀气、暗源、格挡、闪避、无敌与物品功能；加入修改项记忆、按游戏检查更新及中英文界面。适配 CL-301524_JKS-17219。",
+        "githubId": 427738764,
+        "url": "https://github.com/GlossMod/GlossTrainer/releases/download/PhantomBladeZero/v1.0.0/GlossTrainer-PhantomBladeZero-v1.0.0-win64.zip"
+      }
+    ]
+  },
+  {
+    "slug": "dungeons-degenerate-gamblers",
+    "title": "再来一张",
+    "englishTitle": "Dungeons & Degenerate Gamblers",
+    "category": "策略卡牌",
+    "summary": "适配 Steam Windows x64 版的卡牌游戏原生 ASI 修改器。",
+    "description": "GlossTrainer DnDG v1.0.0 适配 Windows Steam x64 版 Dungeons & Degenerate Gamblers 2.0.8.1。它是基于 C++20、Dear ImGui、MinHook 和 Ultimate ASI Loader 的原生 ASI 版本；对局使用独立本地存档。安装文件检查和自动化回归已通过，但普通 Steam 对局中的数据读取与修改仍待逐项实战确认。",
+    "platform": "Windows Steam x64",
+    "cover": "/media/seed/dungeons-degenerate-gamblers-cover.jpg",
+    "gallery": [
+      "/media/seed/dungeons-degenerate-gamblers-1.jpg",
+      "/media/seed/dungeons-degenerate-gamblers-2.jpg",
+      "/media/seed/dungeons-degenerate-gamblers-3.jpg"
+    ],
+    "features": [
+      "编辑生命、护盾和普通筹码，并可一键回满生命。",
+      "查看手牌与桌面牌详情，添加、替换或丢弃卡牌。",
+      "通过图标网格添加、替换或移除幸运护符和独特筹码。",
+      "普通对局中可预览下一张牌的名称与效果。",
+      "支持可移动、可缩放的原生 D3D12 面板，亮暗主题、中英文和自定义快捷键。"
+    ],
+    "instructions": [
+      "下载并解压 Windows Steam x64 ZIP 到游戏目录之外。",
+      "退出游戏后，按包内 README 运行安装脚本；脚本需要 Python 3.11+ 并配置 ASI 加载与 Godot 游戏线程桥接。",
+      "安装完成后从 Steam 正常启动，进入普通对局后默认按 Insert 打开面板。",
+      "修改器对局使用独立存档；每日挑战和高额赌局不提供修改或预览。"
+    ],
+    "releases": [
+      {
+        "version": "v1.0.0",
+        "publishedAt": "2026-11-19T07:49:48Z",
+        "sizeBytes": 6400148,
+        "notes": "首个原生 ASI 版本，适配游戏 2.0.8.1。提供玩家数值、卡牌、幸运护符/独特筹码和下一张牌预览；安装文件检查及自动化回归已通过，普通对局数据读写仍待逐项实战确认。",
+        "githubId": 451023000,
+        "url": "https://github.com/GlossMod/GlossTrainer/releases/download/DnDG/v1.0.0/GlossTrainer-DnDG-v1.0.0-win64.zip"
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+.env
+.stitch/designs/
+web/node_modules/
+web/dist/
+.playwright-cli/
+output/playwright/
+.DS_Store
+.stitch
