@@ -85,13 +85,13 @@ func managementHandler(db *pgxpool.Pool, token string) http.Handler {
 	managementTool(s, "get_site_profile", "Read homepage introduction and author profile, including hero and avatar image references.", func(ctx context.Context, _ emptyInput) (any, error) {
 		return readProfile(ctx, db)
 	})
-	managementTool(s, "save_site_profile", "Replace the complete homepage and author profile. Changes are immediately public. Images may use the built-in /images/hero.jpg and /images/author.jpg, HTTPS, or uploaded image references.", func(ctx context.Context, profile SiteProfile) (any, error) {
+	managementTool(s, "save_site_profile", "Replace the complete homepage and author profile. Changes are immediately public. Images may use the built-in /images/hero.jpg and /images/author.webp, HTTPS, or uploaded image references.", func(ctx context.Context, profile SiteProfile) (any, error) {
 		if err := validateSiteProfile(profile); err != nil {
 			return nil, err
 		}
 		err := managementWrite(ctx, db, func(tx pgx.Tx) error {
 			for _, ref := range []string{profile.HeroImage, profile.AuthorAvatar} {
-				if ref == "/images/hero.jpg" || ref == "/images/author.jpg" {
+				if ref == "/images/hero.jpg" || ref == "/images/author.webp" || ref == "/images/author.jpg" {
 					continue
 				}
 				if err := validateMediaReference(ctx, tx, ref, true); err != nil {

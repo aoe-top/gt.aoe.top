@@ -51,5 +51,15 @@ INSERT INTO site_profile(id, content) VALUES (true, '{
     "heroImage":"/images/hero.jpg",
     "authorName":"小莫",
     "authorBio":"热爱单机游戏与开源工具开发，希望通过 GlossTrainer 为玩家提供干净、纯粹、无需切屏的游戏内置辅助体验。",
-    "authorAvatar":"/images/author.jpg"
+    "authorAvatar":"/images/author.webp"
 }') ON CONFLICT DO NOTHING;
+
+WITH migration AS (
+    INSERT INTO site_migrations(name) VALUES ('default-author-avatar-webp')
+    ON CONFLICT DO NOTHING
+    RETURNING name
+)
+UPDATE site_profile
+SET content = jsonb_set(content, '{authorAvatar}', '"/images/author.webp"')
+WHERE id AND content->>'authorAvatar' = '/images/author.jpg'
+  AND EXISTS (SELECT 1 FROM migration);

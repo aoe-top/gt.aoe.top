@@ -101,7 +101,7 @@ export function Home() {
         <div className="container author-grid">
           <div className="author-identity">
             <img
-              src={profile.data?.authorAvatar || "/images/author.jpg"}
+              src={profile.data?.authorAvatar || "/images/author.webp"}
               width="96"
               height="96"
               alt="作者小莫头像"
