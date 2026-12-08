@@ -122,3 +122,37 @@ yarn --cwd web build
 ## 设计和数据
 
 [Stitch 设计项目](https://stitch.google.com/projects/2548429170938399601) · [设计规范](DESIGN.md) · [初始作品与版本](seed/catalog.json) · [GlossTrainer 官方发布记录](https://github.com/GlossMod/GlossTrainer/releases)
+
+## 1Panel 续签后同步到腾讯云
+
+服务器用独立的 `onepanel-ssl-sync` 程序处理证书，网站容器无需访问私钥。两条 1Panel 证书记录各自推送到私有目录，再用申请成功后的脚本启动对应 systemd 服务。
+
+| 1Panel 证书 | 推送目录 | 申请证书之后执行脚本 |
+| --- | --- | --- |
+| `*.aoe.top` | `/var/lib/onepanel-ssl-sync/aoe.top` | `systemctl start --no-block onepanel-ssl-sync@aoe.top.service` |
+| `*.glossmod.com`、`glossmod.com` | `/var/lib/onepanel-ssl-sync/glossmod.com` | `systemctl start --no-block onepanel-ssl-sync@glossmod.com.service` |
+
+在 Linux amd64 主机上重装时，将以下命令生成的目录复制到服务器，并在其中以 root 执行 `sh install.sh`。其他架构需要相应调整 `GOARCH`。
+
+```sh
+build_dir=$(mktemp -d)
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -o "$build_dir/onepanel-ssl-sync" ./cmd/ssl-sync
+cp scripts/ssl-sync/install.sh scripts/ssl-sync/onepanel-ssl-sync@.service "$build_dir/"
+```
+
+服务从 root 专用的 `/etc/onepanel-ssl-sync/credentials.env` 读取 `TENCENTCLOUD_SECRET_ID` 和 `TENCENTCLOUD_SECRET_KEY`，文件权限为 0600。在腾讯云 CAM 中使用专用编程身份，策略 `OnePanelSSLSync` 将请求来源限制为服务器出口 `124.223.13.120/32`。迁移主机时同步调整来源 IP。首次同步需要在对应推送目录内备好该记录正式签发的 `fullchain.pem` 和 `privkey.pem`。
+
+同步先验证证书链、有效期、私钥配对和域名，再按证书指纹查询并复用腾讯云已有记录。CDN 按域名查询，匹配已启用 HTTPS 的在线域名，保留 HTTPS 计费开关，并复查部署任务及域名绑定。其他云产品按腾讯云 SSL 可查询的旧证书关联和地域更新。单层通配符只匹配一层子域名。混合其他域名的旧证书、新于目标的证书以及腾讯云 SSL 无法盘点的自管实例，需要单独核对。单次任务失败由 systemd 在 30 分钟后重试。运维命令如下。
+
+```sh
+site=aoe.top  # 或 glossmod.com
+dir=/var/lib/onepanel-ssl-sync/$site
+# 预览证书与部署范围（以 root 运行）
+set -a
+. /etc/onepanel-ssl-sync/credentials.env
+set +a
+/usr/local/libexec/onepanel-ssl-sync -site "$site" -cert "$dir/fullchain.pem" -key "$dir/privkey.pem"
+# 发起实际同步并查看结果
+systemctl start --no-block "onepanel-ssl-sync@$site.service"
+journalctl -u "onepanel-ssl-sync@$site.service" -n 80 --no-pager
+```

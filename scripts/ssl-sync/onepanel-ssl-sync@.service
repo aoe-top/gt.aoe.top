@@ -1,0 +1,23 @@
+[Unit]
+Description=Deploy renewed 1Panel certificate for %i to Tencent Cloud
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/onepanel-ssl-sync/credentials.env
+ExecStart=/usr/local/libexec/onepanel-ssl-sync -site %i -cert /var/lib/onepanel-ssl-sync/%i/fullchain.pem -key /var/lib/onepanel-ssl-sync/%i/privkey.pem -apply
+Restart=on-failure
+RestartSec=30min
+TimeoutStartSec=2h
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

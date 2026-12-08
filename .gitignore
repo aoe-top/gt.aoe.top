@@ -6,3 +6,4 @@ web/dist/
 output/playwright/
 .DS_Store
 .stitch
+seed
